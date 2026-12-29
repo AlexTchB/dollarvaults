@@ -21,12 +21,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"
 BASE_URL = "https://dollarvaults.com"
 
-FAVICON = (
-    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E"
-    "%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E"
-    "%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' "
-    "font-family='Inter,Arial,sans-serif' font-weight='800' font-size='36' fill='white'%3ED%3C/text%3E%3C/svg%3E"
-)
+FAVICON = "/favicon.png"
 
 CSS = """
 :root {
@@ -60,7 +55,7 @@ body {
 header { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
 .nav { display: flex; align-items: center; justify-content: space-between; height: 62px; gap: 12px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
-.brand-mark { width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg, #0f766e, #0ea5a0); display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 15px; }
+.brand-mark { width: 32px; height: 32px; border-radius: 9px; display: block; flex-shrink: 0; }
 .nav-links { display: flex; align-items: center; gap: 10px; font-size: 13px; }
 .nav-links a { color: var(--ink-muted); text-decoration: none; font-weight: 600; white-space: nowrap; }
 .nav-links a:hover { color: var(--accent); }
@@ -82,10 +77,10 @@ header { background: var(--surface); border-bottom: 1px solid var(--border); pos
 .mobile-group-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); margin-bottom: 5px; }
 .mobile-group a { display: inline-block; margin: 0 6px 6px 0; padding: 6px 10px; border-radius: 8px; background: var(--surface-subtle); color: var(--ink); font-size: 13px; font-weight: 600; text-decoration: none; }
 .pill-safe { background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 12px; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
-.breadcrumb { margin: 22px 0 8px; font-size: 13px; color: var(--ink-soft); }
+.breadcrumb { margin: 0 0 14px; font-size: 13px; color: var(--ink-soft); }
 .breadcrumb a { color: var(--ink-muted); text-decoration: none; }
 .breadcrumb a:hover { text-decoration: underline; }
-h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.15; letter-spacing: -0.03em; margin: 0 0 10px; font-weight: 800; }
+h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.15; letter-spacing: -0.03em; margin: 26px 0 8px; font-weight: 800; }
 .lead { font-size: 16px; color: var(--ink-muted); max-width: 720px; margin: 0 0 22px; }
 .answer-box { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 12px; padding: 18px 20px; margin-bottom: 24px; }
 .answer-box strong { color: var(--accent); }
@@ -192,7 +187,8 @@ def render_shell(slug: str, title: str, description: str, h1: str, lead: str, bo
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(description)}" />
   <link rel="canonical" href="{esc(canonical)}" />
-  <link rel="icon" type="image/svg+xml" href="{FAVICON}" />
+  <link rel="icon" type="image/png" href="{FAVICON}" />
+  <link rel="apple-touch-icon" href="/logo.png" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="DollarVaults" />
   <meta property="og:title" content="{esc(title)}" />
@@ -209,7 +205,7 @@ def render_shell(slug: str, title: str, description: str, h1: str, lead: str, bo
   <header>
     <div class="container nav">
       <a class="brand" href="/">
-        <span class="brand-mark">D</span>
+        <img class="brand-mark" src="/logo.png" alt="DollarVaults logo" width="32" height="32" />
         <span>DollarVaults</span>
       </a>
       <nav class="nav-menu" aria-label="Main navigation">
@@ -273,8 +269,8 @@ def render_shell(slug: str, title: str, description: str, h1: str, lead: str, bo
   </header>
 
   <main class="container">
-    <nav class="breadcrumb"><a href="/">DollarVaults</a> › {esc(h1)}</nav>
     <h1>{esc(h1)}</h1>
+    <nav class="breadcrumb"><a href="/">DollarVaults</a> › {esc(h1)}</nav>
     <p class="lead">{esc(lead)}</p>
 
     {body_html}
