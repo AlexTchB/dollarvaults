@@ -6,12 +6,14 @@
   <title>DollarVaults — Calm Stablecoin Yield & Risk Tracker</title>
   <meta name="description" content="Compare real organic stablecoin yields (USDC, USDT, USDS, DAI, USDe) across battle-tested DeFi protocols with transparent A/B/C risk scoring. No wallet connection required." />
   <link rel="canonical" href="https://dollarvaults.com/" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-weight='800' font-size='36' fill='white'%3ED%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="DollarVaults" />
   <meta property="og:title" content="DollarVaults — Calm Stablecoin Yield & Risk Tracker" />
   <meta property="og:description" content="Compare real organic stablecoin yields across battle-tested DeFi protocols with transparent A/B/C risk scoring." />
   <meta property="og:url" content="https://dollarvaults.com/" />
+  <meta property="og:image" content="https://dollarvaults.com/logo.png" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="DollarVaults — Stablecoin Yield & Risk Tracker" />
   <meta name="twitter:description" content="Organic vs reward APY and A/B/C risk grades for USDC, USDT, USDS, DAI & USDe. Read-only, no wallet required." />
@@ -88,15 +90,11 @@
     }
 
     .brand-mark {
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 9px;
-      background: linear-gradient(135deg, #0f766e, #0ea5a0);
-      display: grid;
-      place-items: center;
-      color: #fff;
-      font-weight: 800;
-      font-size: 15px;
+      display: block;
+      flex-shrink: 0;
     }
 
     .nav-meta {
@@ -842,7 +840,7 @@
   <header>
     <div class="container nav">
       <a class="brand" href="/">
-        <span class="brand-mark">D</span>
+        <img class="brand-mark" src="/logo.png" alt="DollarVaults logo" width="32" height="32" />
         <span>DollarVaults</span>
       </a>
       <nav class="nav-menu" aria-label="Main navigation">
