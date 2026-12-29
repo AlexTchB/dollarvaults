@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sky Savings (sUSDS) vs Aave v3: Live Rates | DollarVaults</title>
+  <meta name="description" content="Compare Sky Savings (sUSDS) organic savings yield against Aave v3 stablecoin lending rates across chains." />
+  <link rel="canonical" href="https://dollarvaults.com/sky-vs-aave/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-weight='800' font-size='36' fill='white'%3ED%3C/text%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="DollarVaults" />
+  <meta property="og:title" content="Sky Savings (sUSDS) vs Aave v3: Live Rates | DollarVaults" />
+  <meta property="og:description" content="Compare Sky Savings (sUSDS) organic savings yield against Aave v3 stablecoin lending rates across chains." />
+  <meta property="og:url" content="https://dollarvaults.com/sky-vs-aave/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-subtle: #f0f2f5;
+  --ink: #0f172a;
+  --ink-muted: #526071;
+  --ink-soft: #7b8794;
+  --border: #e2e8f0;
+  --accent: #0f766e;
+  --accent-soft: #e6f4f1;
+  --grade-a-bg: #dcfce7;
+  --grade-a-ink: #166534;
+  --grade-b-bg: #fef3c7;
+  --grade-b-ink: #92400e;
+  --grade-c-bg: #ffe4e6;
+  --grade-c-ink: #9f1239;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+header { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
+.nav { display: flex; align-items: center; justify-content: space-between; height: 62px; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
+.brand-mark { width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg, #0f766e, #0ea5a0); display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 15px; }
+.nav-links { display: flex; align-items: center; gap: 14px; font-size: 13px; }
+.nav-links a { color: var(--ink-muted); text-decoration: none; font-weight: 600; }
+.nav-links a:hover { color: var(--accent); }
+.pill-safe { background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 12px; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.breadcrumb { margin: 22px 0 8px; font-size: 13px; color: var(--ink-soft); }
+.breadcrumb a { color: var(--ink-muted); text-decoration: none; }
+.breadcrumb a:hover { text-decoration: underline; }
+h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.15; letter-spacing: -0.03em; margin: 0 0 10px; font-weight: 800; }
+.lead { font-size: 16px; color: var(--ink-muted); max-width: 720px; margin: 0 0 22px; }
+.answer-box { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 12px; padding: 18px 20px; margin-bottom: 24px; }
+.answer-box strong { color: var(--accent); }
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 24px; }
+.stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.stat small { display: block; font-size: 12px; color: var(--ink-soft); font-weight: 600; margin-bottom: 4px; }
+.stat b { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+.table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow-x: auto; margin-bottom: 26px; }
+table { width: 100%; border-collapse: collapse; min-width: 680px; }
+th { text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-soft); background: #fafbfc; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+th.num, td.num { text-align: right; }
+td { padding: 13px 14px; font-size: 14px; border-bottom: 1px solid var(--border); }
+tr:last-child td { border-bottom: none; }
+.grade { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+.grade-A { background: var(--grade-a-bg); color: var(--grade-a-ink); }
+.grade-B { background: var(--grade-b-bg); color: var(--grade-b-ink); }
+.grade-C { background: var(--grade-c-bg); color: var(--grade-c-ink); }
+.chip { display: inline-block; background: var(--surface-subtle); color: var(--ink-muted); font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 7px; }
+.apy { color: var(--accent); font-weight: 800; }
+.muted { color: var(--ink-soft); font-size: 12px; display: block; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 18px; }
+.card h2 { margin: 0 0 10px; font-size: 19px; letter-spacing: -0.02em; }
+.card p, .card li { color: var(--ink-muted); font-size: 14.5px; }
+.faq-item { border-top: 1px solid var(--border); padding: 14px 0; }
+.faq-item:first-child { border-top: none; padding-top: 0; }
+.faq-item h3 { margin: 0 0 6px; font-size: 15.5px; }
+.faq-item p { margin: 0; font-size: 14px; color: var(--ink-muted); }
+.links-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.links-grid a { text-decoration: none; font-size: 13px; font-weight: 600; color: var(--ink-muted); background: var(--surface); border: 1px solid var(--border); padding: 6px 11px; border-radius: 9px; }
+.links-grid a:hover { border-color: var(--accent); color: var(--accent); }
+.cta { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 10px 18px; border-radius: 10px; margin-top: 8px; }
+.cta:hover { opacity: 0.92; }
+footer { border-top: 1px solid var(--border); padding: 22px 0 38px; margin-top: 32px; font-size: 12.5px; color: var(--ink-soft); }
+@media (max-width: 720px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  .pill-safe { display: none; }
+}
+</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Sky Savings more stable than Aave lending?", "acceptedAnswer": {"@type": "Answer", "text": "Sky Savings rates are set via governance and tend to move more gradually, while Aave lending rates fluctuate with real-time borrowing utilization."}}]}</script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/">
+        <span class="brand-mark">D</span>
+        <span>DollarVaults</span>
+      </a>
+      <div class="nav-links">
+        <span class="pill-safe">Updated Dec 29, 2026</span>
+        <a href="/">Calculator</a>
+        <a href="/methodology/">Methodology</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb"><a href="/">DollarVaults</a> › Sky Savings vs Aave v3</nav>
+    <h1>Sky Savings vs Aave v3</h1>
+    <p class="lead">Compare the Sky Savings Rate (sUSDS / Spark) against Aave v3 lending markets for conservative stablecoin holders.</p>
+
+    <div class="answer-box">Right now, the highest tracked rate in this category is <strong>5.98% APY</strong> on <strong>Aave v3 (Ethereum)</strong> ($49.83/month or $598/year on $10,000). </div><div class="stats-grid">
+      <div class="stat"><small>Highest Tracked APY</small><b>5.98%</b></div>
+      <div class="stat"><small>Best Grade A APY</small><b>5.98%</b></div>
+      <div class="stat"><small>Tracked TVL</small><b>$6.52B</b></div>
+    </div><div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Protocol</th>
+            <th>Asset</th>
+            <th>Network</th>
+            <th class="num">Risk</th>
+            <th class="num">Total APY</th>
+            <th class="num">Organic Base</th>
+            <th class="num">30d Avg</th>
+            <th class="num">TVL</th>
+            <th class="num">Est. / Yr ($10,000)</th>
+          </tr>
+        </thead>
+        <tbody><tr>
+              <td><a href="https://app.aave.com/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;font-weight:700;">Aave v3 ↗</a><span class="muted">Umbrella</span></td>
+              <td><span class="chip">USDC</span></td>
+              <td>Ethereum</td>
+              <td class="num"><span class="grade grade-A">A · 85</span></td>
+              <td class="num"><span class="apy">5.98%</span><span class="muted">+2.47% bonus</span></td>
+              <td class="num">3.51%</td>
+              <td class="num">5.42%</td>
+              <td class="num">$46.1M</td>
+              <td class="num"><strong>$598</strong></td>
+            </tr><tr>
+              <td><a href="https://app.aave.com/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;font-weight:700;">Aave v3 ↗</a><span class="muted">Umbrella</span></td>
+              <td><span class="chip">USDT</span></td>
+              <td>Ethereum</td>
+              <td class="num"><span class="grade grade-A">A · 85</span></td>
+              <td class="num"><span class="apy">5.70%</span><span class="muted">+2.55% bonus</span></td>
+              <td class="num">3.15%</td>
+              <td class="num">5.08%</td>
+              <td class="num">$44.1M</td>
+              <td class="num"><strong>$570</strong></td>
+            </tr><tr>
+              <td><a href="https://app.spark.fi/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;font-weight:700;">SparkLend ↗</a><span class="muted">SPK Farming Pool</span></td>
+              <td><span class="chip">USDS</span></td>
+              <td>Ethereum</td>
+              <td class="num"><span class="grade grade-B">B · 78</span></td>
+              <td class="num"><span class="apy">5.35%</span><span class="muted">+5.35% bonus</span></td>
+              <td class="num">5.35%</td>
+              <td class="num">5.86%</td>
+              <td class="num">$330.5M</td>
+              <td class="num"><strong>$535</strong></td>
+            </tr><tr>
+              <td><a href="https://app.sky.money/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;font-weight:700;">Sky Savings ↗</a><span class="muted">GROVE Farming Pool</span></td>
+              <td><span class="chip">USDS</span></td>
+              <td>Ethereum</td>
+              <td class="num"><span class="grade grade-B">B · 73</span></td>
+              <td class="num"><span class="apy">5.28%</span><span class="muted">+5.28% bonus</span></td>
+              <td class="num">5.28%</td>
+              <td class="num">5.86%</td>
+              <td class="num">$75.9M</td>
+              <td class="num"><strong>$528</strong></td>
+            </tr><tr>
+              <td><a href="https://app.spark.fi/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;font-weight:700;">Spark Savings ↗</a></td>
+              <td><span class="chip">USDT</span></td>
+              <td>Ethereum</td>
+              <td class="num"><span class="grade grade-A">A · 100</span></td>
+              <td class="num"><span class="apy">4.25%</span><span class="muted">100% organic</span></td>
+              <td class="num">4.25%</td>
+              <td class="num">4.25%</td>
+              <td class="num">$654.0M</td>
+              <td class="num"><strong>$425</strong></td>
+            </tr><tr>
+              <td><a href="https://app.sky.money/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;font-weight:700;">Sky Savings ↗</a></td>
+              <td><span class="chip">SUSDS</span></td>
+              <td>Ethereum</td>
+              <td class="num"><span class="grade grade-A">A · 100</span></td>
+              <td class="num"><span class="apy">3.80%</span><span class="muted">100% organic</span></td>
+              <td class="num">3.80%</td>
+              <td class="num">3.80%</td>
+              <td class="num">$2.90B</td>
+              <td class="num"><strong>$380</strong></td>
+            </tr><tr>
+              <td><a href="https://app.spark.fi/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;font-weight:700;">Spark Savings ↗</a></td>
+              <td><span class="chip">USDS</span></td>
+              <td>Arbitrum</td>
+              <td class="num"><span class="grade grade-A">A · 100</span></td>
+              <td class="num"><span class="apy">3.80%</span><span class="muted">100% organic</span></td>
+              <td class="num">3.80%</td>
+              <td class="num">3.80%</td>
+              <td class="num">$478.9M</td>
+              <td class="num"><strong>$380</strong></td>
+            </tr><tr>
+              <td><a href="https://app.sky.money/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;font-weight:700;">Sky Savings ↗</a></td>
+              <td><span class="chip">SUSDS</span></td>
+              <td>Arbitrum</td>
+              <td class="num"><span class="grade grade-A">A · 100</span></td>
+              <td class="num"><span class="apy">3.80%</span><span class="muted">100% organic</span></td>
+              <td class="num">3.80%</td>
+              <td class="num">3.80%</td>
+              <td class="num">$478.9M</td>
+              <td class="num"><strong>$380</strong></td>
+            </tr><tr>
+              <td><a href="https://app.spark.fi/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;font-weight:700;">Spark Savings ↗</a></td>
+              <td><span class="chip">USDC</span></td>
+              <td>Ethereum</td>
+              <td class="num"><span class="grade grade-A">A · 100</span></td>
+              <td class="num"><span class="apy">3.80%</span><span class="muted">100% organic</span></td>
+              <td class="num">3.80%</td>
+              <td class="num">3.80%</td>
+              <td class="num">$184.0M</td>
+              <td class="num"><strong>$380</strong></td>
+            </tr><tr>
+              <td><a href="https://app.spark.fi/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;font-weight:700;">Spark Savings ↗</a></td>
+              <td><span class="chip">USDS</span></td>
+              <td>Base</td>
+              <td class="num"><span class="grade grade-A">A · 84</span></td>
+              <td class="num"><span class="apy">3.80%</span><span class="muted">100% organic</span></td>
+              <td class="num">3.80%</td>
+              <td class="num">3.80%</td>
+              <td class="num">$12.1M</td>
+              <td class="num"><strong>$380</strong></td>
+            </tr><tr>
+              <td><a href="https://app.spark.fi/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;font-weight:700;">SparkLend ↗</a></td>
+              <td><span class="chip">USDT</span></td>
+              <td>Ethereum</td>
+              <td class="num"><span class="grade grade-A">A · 84</span></td>
+              <td class="num"><span class="apy">3.79%</span><span class="muted">100% organic</span></td>
+              <td class="num">3.79%</td>
+              <td class="num">3.82%</td>
+              <td class="num">$12.8M</td>
+              <td class="num"><strong>$379</strong></td>
+            </tr><tr>
+              <td><a href="https://app.aave.com/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;font-weight:700;">Aave v3 ↗</a></td>
+              <td><span class="chip">USDC</span></td>
+              <td>Base</td>
+              <td class="num"><span class="grade grade-A">A · 95</span></td>
+              <td class="num"><span class="apy">3.60%</span><span class="muted">100% organic</span></td>
+              <td class="num">3.60%</td>
+              <td class="num">3.53%</td>
+              <td class="num">$21.8M</td>
+              <td class="num"><strong>$360</strong></td>
+            </tr><tr>
+              <td><a href="https://app.aave.com/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;font-weight:700;">Aave v3 ↗</a></td>
+              <td><span class="chip">USDC</span></td>
+              <td>Ethereum</td>
+              <td class="num"><span class="grade grade-A">A · 100</span></td>
+              <td class="num"><span class="apy">3.51%</span><span class="muted">100% organic</span></td>
+              <td class="num">3.51%</td>
+              <td class="num">3.37%</td>
+              <td class="num">$386.1M</td>
+              <td class="num"><strong>$351</strong></td>
+            </tr><tr>
+              <td><a href="https://app.spark.fi/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;font-weight:700;">SparkLend ↗</a></td>
+              <td><span class="chip">DAI</span></td>
+              <td>Ethereum</td>
+              <td class="num"><span class="grade grade-A">A · 95</span></td>
+              <td class="num"><span class="apy">3.31%</span><span class="muted">100% organic</span></td>
+              <td class="num">3.31%</td>
+              <td class="num">3.41%</td>
+              <td class="num">$65.9M</td>
+              <td class="num"><strong>$331</strong></td>
+            </tr><tr>
+              <td><a href="https://app.aave.com/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;font-weight:700;">Aave v3 ↗</a></td>
+              <td><span class="chip">USDC</span></td>
+              <td>Arbitrum</td>
+              <td class="num"><span class="grade grade-A">A · 95</span></td>
+              <td class="num"><span class="apy">3.20%</span><span class="muted">100% organic</span></td>
+              <td class="num">3.20%</td>
+              <td class="num">3.51%</td>
+              <td class="num">$21.9M</td>
+              <td class="num"><strong>$320</strong></td>
+            </tr><tr>
+              <td><a href="https://app.spark.fi/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;font-weight:700;">SparkLend ↗</a></td>
+              <td><span class="chip">USDS</span></td>
+              <td>Ethereum</td>
+              <td class="num"><span class="grade grade-A">A · 100</span></td>
+              <td class="num"><span class="apy">3.18%</span><span class="muted">100% organic</span></td>
+              <td class="num">3.18%</td>
+              <td class="num">3.27%</td>
+              <td class="num">$132.6M</td>
+              <td class="num"><strong>$318</strong></td>
+            </tr><tr>
+              <td><a href="https://app.aave.com/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;font-weight:700;">Aave v3 ↗</a></td>
+              <td><span class="chip">USDT</span></td>
+              <td>Ethereum</td>
+              <td class="num"><span class="grade grade-A">A · 100</span></td>
+              <td class="num"><span class="apy">3.15%</span><span class="muted">100% organic</span></td>
+              <td class="num">3.15%</td>
+              <td class="num">2.88%</td>
+              <td class="num">$471.8M</td>
+              <td class="num"><strong>$315</strong></td>
+            </tr><tr>
+              <td><a href="https://app.aave.com/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;font-weight:700;">Aave v3 ↗</a></td>
+              <td><span class="chip">DAI</span></td>
+              <td>Ethereum</td>
+              <td class="num"><span class="grade grade-A">A · 95</span></td>
+              <td class="num"><span class="apy">2.46%</span><span class="muted">100% organic</span></td>
+              <td class="num">2.46%</td>
+              <td class="num">2.32%</td>
+              <td class="num">$22.6M</td>
+              <td class="num"><strong>$246</strong></td>
+            </tr><tr>
+              <td><a href="https://app.aave.com/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;font-weight:700;">Aave v3 ↗</a></td>
+              <td><span class="chip">USDC</span></td>
+              <td>Polygon</td>
+              <td class="num"><span class="grade grade-A">A · 84</span></td>
+              <td class="num"><span class="apy">1.94%</span><span class="muted">100% organic</span></td>
+              <td class="num">1.94%</td>
+              <td class="num">2.25%</td>
+              <td class="num">$11.0M</td>
+              <td class="num"><strong>$194</strong></td>
+            </tr><tr>
+              <td><a href="https://app.sky.money/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;font-weight:700;">Sky Savings ↗</a></td>
+              <td><span class="chip">SDAI</span></td>
+              <td>Ethereum</td>
+              <td class="num"><span class="grade grade-A">A · 100</span></td>
+              <td class="num"><span class="apy">1.25%</span><span class="muted">100% organic</span></td>
+              <td class="num">1.25%</td>
+              <td class="num">1.25%</td>
+              <td class="num">$170.8M</td>
+              <td class="num"><strong>$125</strong></td>
+            </tr></tbody>
+      </table>
+    </div><div class="card"><h2>Want to test a custom deposit amount?</h2><p>Use our interactive calculator to filter by risk grade, asset, and network with instant monthly/yearly USD projections.</p><a class="cta" href="/">Open Full Calculator →</a></div><div class="card"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>Is Sky Savings more stable than Aave lending?</h3><p>Sky Savings rates are set via governance and tend to move more gradually, while Aave lending rates fluctuate with real-time borrowing utilization.</p></div></div>
+
+    <div class="card">
+      <h2>Explore More Stablecoin Guides</h2>
+      <div class="links-grid">
+        <a href="/">Full Interactive Calculator</a>
+        <a href="/usdc-yield/">USDC Yield</a><a href="/usdt-yield/">USDT Yield</a><a href="/usds-yield/">USDS Savings</a><a href="/stablecoin-yield-ethereum/">Ethereum</a><a href="/stablecoin-yield-base/">Base</a><a href="/stablecoin-yield-arbitrum/">Arbitrum</a><a href="/stablecoin-yield-solana/">Solana</a><a href="/aave-vs-compound/">Aave vs Compound</a><a href="/aave-vs-morpho/">Aave vs Morpho</a><a href="/10000-usdc-yield/">$10k USDC Calculator</a><a href="/methodology/">Methodology</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>DollarVaults</strong> · dollarvaults.com · Read-only stablecoin yield &amp; risk analytics. No wallet connection required.
+      <div style="margin-top:6px;">
+        Disclaimer: Informational only — not financial or tax advice. DeFi carries smart-contract, depeg, and liquidity risks. Always verify rates directly on the official protocol before depositing.
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

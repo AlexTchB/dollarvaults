@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Methodology &amp; Risk Scoring | DollarVaults</title>
+  <meta name="description" content="How DollarVaults calculates transparent A/B/C stablecoin risk scores, separates organic base APY from bonus rewards, and sources live DeFi data." />
+  <link rel="canonical" href="https://dollarvaults.com/methodology/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-weight='800' font-size='36' fill='white'%3ED%3C/text%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="DollarVaults" />
+  <meta property="og:title" content="Methodology &amp; Risk Scoring | DollarVaults" />
+  <meta property="og:description" content="How DollarVaults calculates transparent A/B/C stablecoin risk scores, separates organic base APY from bonus rewards, and sources live DeFi data." />
+  <meta property="og:url" content="https://dollarvaults.com/methodology/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-subtle: #f0f2f5;
+  --ink: #0f172a;
+  --ink-muted: #526071;
+  --ink-soft: #7b8794;
+  --border: #e2e8f0;
+  --accent: #0f766e;
+  --accent-soft: #e6f4f1;
+  --grade-a-bg: #dcfce7;
+  --grade-a-ink: #166534;
+  --grade-b-bg: #fef3c7;
+  --grade-b-ink: #92400e;
+  --grade-c-bg: #ffe4e6;
+  --grade-c-ink: #9f1239;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+header { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
+.nav { display: flex; align-items: center; justify-content: space-between; height: 62px; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
+.brand-mark { width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg, #0f766e, #0ea5a0); display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 15px; }
+.nav-links { display: flex; align-items: center; gap: 14px; font-size: 13px; }
+.nav-links a { color: var(--ink-muted); text-decoration: none; font-weight: 600; }
+.nav-links a:hover { color: var(--accent); }
+.pill-safe { background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 12px; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.breadcrumb { margin: 22px 0 8px; font-size: 13px; color: var(--ink-soft); }
+.breadcrumb a { color: var(--ink-muted); text-decoration: none; }
+.breadcrumb a:hover { text-decoration: underline; }
+h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.15; letter-spacing: -0.03em; margin: 0 0 10px; font-weight: 800; }
+.lead { font-size: 16px; color: var(--ink-muted); max-width: 720px; margin: 0 0 22px; }
+.answer-box { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 12px; padding: 18px 20px; margin-bottom: 24px; }
+.answer-box strong { color: var(--accent); }
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 24px; }
+.stat { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.stat small { display: block; font-size: 12px; color: var(--ink-soft); font-weight: 600; margin-bottom: 4px; }
+.stat b { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+.table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow-x: auto; margin-bottom: 26px; }
+table { width: 100%; border-collapse: collapse; min-width: 680px; }
+th { text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-soft); background: #fafbfc; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+th.num, td.num { text-align: right; }
+td { padding: 13px 14px; font-size: 14px; border-bottom: 1px solid var(--border); }
+tr:last-child td { border-bottom: none; }
+.grade { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+.grade-A { background: var(--grade-a-bg); color: var(--grade-a-ink); }
+.grade-B { background: var(--grade-b-bg); color: var(--grade-b-ink); }
+.grade-C { background: var(--grade-c-bg); color: var(--grade-c-ink); }
+.chip { display: inline-block; background: var(--surface-subtle); color: var(--ink-muted); font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 7px; }
+.apy { color: var(--accent); font-weight: 800; }
+.muted { color: var(--ink-soft); font-size: 12px; display: block; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 18px; }
+.card h2 { margin: 0 0 10px; font-size: 19px; letter-spacing: -0.02em; }
+.card p, .card li { color: var(--ink-muted); font-size: 14.5px; }
+.faq-item { border-top: 1px solid var(--border); padding: 14px 0; }
+.faq-item:first-child { border-top: none; padding-top: 0; }
+.faq-item h3 { margin: 0 0 6px; font-size: 15.5px; }
+.faq-item p { margin: 0; font-size: 14px; color: var(--ink-muted); }
+.links-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.links-grid a { text-decoration: none; font-size: 13px; font-weight: 600; color: var(--ink-muted); background: var(--surface); border: 1px solid var(--border); padding: 6px 11px; border-radius: 9px; }
+.links-grid a:hover { border-color: var(--accent); color: var(--accent); }
+.cta { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 10px 18px; border-radius: 10px; margin-top: 8px; }
+.cta:hover { opacity: 0.92; }
+footer { border-top: 1px solid var(--border); padding: 22px 0 38px; margin-top: 32px; font-size: 12.5px; color: var(--ink-soft); }
+@media (max-width: 720px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  .pill-safe { display: none; }
+}
+</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does DollarVaults hold funds or connect to my wallet?", "acceptedAnswer": {"@type": "Answer", "text": "No. DollarVaults is strictly read-only. You never connect a wallet or sign any transaction."}}, {"@type": "Question", "name": "Can protocols pay to upgrade their Risk Grade?", "acceptedAnswer": {"@type": "Answer", "text": "No. A/B/C grades are calculated automatically by open rules using liquidity, maturity, and reward reliance. Any sponsored placement in the future will be clearly labeled Sponsored."}}]}</script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/">
+        <span class="brand-mark">D</span>
+        <span>DollarVaults</span>
+      </a>
+      <div class="nav-links">
+        <span class="pill-safe">Updated Dec 29, 2026</span>
+        <a href="/">Calculator</a>
+        <a href="/methodology/">Methodology</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb"><a href="/">DollarVaults</a> › Methodology &amp; Risk Scoring</nav>
+    <h1>Methodology &amp; Risk Scoring</h1>
+    <p class="lead">Every stablecoin rate on DollarVaults is graded out of 100 using transparent, rule-based criteria — no black boxes and no paid grade boosts.</p>
+
+    
+    <div class="card">
+      <h2>How Our A / B / C Risk Score Works</h2>
+      <p>Every tracked pool starts at <strong>100 points</strong> and is adjusted automatically using public, rule-based criteria:</p>
+      <ul>
+        <li><strong>Protocol tier &amp; track record:</strong> Battle-tested blue chips (Aave v3, Compound v3, Sky Savings, Spark) start with no penalty. Newer or modular/curated vaults (Morpho, Kamino, Yearn, Fluid, Aave v4) start at -18 pts because vault risk varies by curator. Synthetic/credit models (Ethena, Maple) start at -32 pts.</li>
+        <li><strong>Liquidity depth (TVL):</strong> Pools with $100M+ TVL take 0 penalty. Pools between $20M–$100M take -5 pts. Pools below $20M take -16 pts.</li>
+        <li><strong>Organic yield vs temporary rewards:</strong> If more than 50% of APY comes from temporary token incentives, we subtract 22 pts. If 20%–50% comes from rewards, we subtract 10 pts.</li>
+        <li><strong>APY spike check:</strong> Yields above 20% APY take -20 pts; 10%–20% take -8 pts as a sustainability warning.</li>
+      </ul>
+    </div>
+    <div class="stats-grid">
+      <div class="stat"><small>Grade A (80–100 pts)</small><b>Low Risk</b><p style="font-size:13px;color:#526071;margin:6px 0 0;">Deep liquidity, proven protocols, mostly organic yield.</p></div>
+      <div class="stat"><small>Grade B (60–79 pts)</small><b>Balanced</b><p style="font-size:13px;color:#526071;margin:6px 0 0;">Curated vaults or partial bonus incentives. Check vault rules.</p></div>
+      <div class="stat"><small>Grade C (&lt;60 pts)</small><b>Higher Risk</b><p style="font-size:13px;color:#526071;margin:6px 0 0;">Heavy reward reliance, synthetic/credit model, or lower TVL.</p></div>
+    </div>
+    <div class="card">
+      <h2>Data Sources &amp; Update Frequency</h2>
+      <p>Pool rates, reward breakdowns, 30-day averages, and TVL are fetched automatically every 4 hours from public DeFi data (DefiLlama yields snapshot), filtered strictly to single-asset stablecoin markets with at least $5M TVL. Historical snapshots are archived daily to build long-term rate reliability tracking.</p>
+      <a class="cta" href="/">Back to Live Rates →</a>
+    </div>
+    <div class="card"><h2>Frequently Asked Questions</h2><div class="faq-item"><h3>Does DollarVaults hold funds or connect to my wallet?</h3><p>No. DollarVaults is strictly read-only. You never connect a wallet or sign any transaction.</p></div><div class="faq-item"><h3>Can protocols pay to upgrade their Risk Grade?</h3><p>No. A/B/C grades are calculated automatically by open rules using liquidity, maturity, and reward reliance. Any sponsored placement in the future will be clearly labeled Sponsored.</p></div></div>
+
+    <div class="card">
+      <h2>Explore More Stablecoin Guides</h2>
+      <div class="links-grid">
+        <a href="/">Full Interactive Calculator</a>
+        <a href="/usdc-yield/">USDC Yield</a><a href="/usdt-yield/">USDT Yield</a><a href="/usds-yield/">USDS Savings</a><a href="/stablecoin-yield-ethereum/">Ethereum</a><a href="/stablecoin-yield-base/">Base</a><a href="/stablecoin-yield-arbitrum/">Arbitrum</a><a href="/stablecoin-yield-solana/">Solana</a><a href="/aave-vs-compound/">Aave vs Compound</a><a href="/aave-vs-morpho/">Aave vs Morpho</a><a href="/sky-vs-aave/">Sky vs Aave</a><a href="/10000-usdc-yield/">$10k USDC Calculator</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>DollarVaults</strong> · dollarvaults.com · Read-only stablecoin yield &amp; risk analytics. No wallet connection required.
+      <div style="margin-top:6px;">
+        Disclaimer: Informational only — not financial or tax advice. DeFi carries smart-contract, depeg, and liquidity risks. Always verify rates directly on the official protocol before depositing.
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
