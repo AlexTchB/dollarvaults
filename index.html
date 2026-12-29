@@ -102,9 +102,88 @@
     .nav-meta {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       font-size: 13px;
       color: var(--ink-muted);
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-menu > a,
+    .nav-drop-btn {
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.12s, color 0.12s;
+    }
+
+    .nav-menu > a:hover,
+    .nav-drop:hover .nav-drop-btn,
+    .nav-drop-btn:focus {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .nav-drop {
+      position: relative;
+    }
+
+    .nav-drop-panel {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      min-width: 196px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-md);
+      padding: 6px;
+      display: none;
+      z-index: 40;
+    }
+
+    .nav-drop:hover .nav-drop-panel,
+    .nav-drop:focus-within .nav-drop-panel {
+      display: block;
+    }
+
+    .nav-drop-panel a {
+      display: block;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-drop-panel a:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .nav-drop::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      height: 8px;
     }
 
     .pill-safe {
@@ -684,7 +763,7 @@
       .hero-grid, .picks-grid, .method-grid, .waitlist { grid-template-columns: 1fr; }
       .controls { grid-template-columns: 1fr 1fr; }
       .detail-grid { grid-template-columns: 1fr; }
-      .pill-safe { display: none; }
+      .pill-safe, .nav-menu { display: none; }
     }
 
     @media (max-width: 560px) {
@@ -697,14 +776,43 @@
 <body>
   <header>
     <div class="container nav">
-      <a class="brand" href="#">
+      <a class="brand" href="/">
         <span class="brand-mark">D</span>
         <span>DollarVaults</span>
       </a>
+      <nav class="nav-menu" aria-label="Main navigation">
+        <div class="nav-drop">
+          <button type="button" class="nav-drop-btn">Assets ▾</button>
+          <div class="nav-drop-panel">
+            <a href="/usdc-yield/">USDC Yield</a>
+            <a href="/usdt-yield/">USDT Yield</a>
+            <a href="/usds-yield/">USDS &amp; sUSDS Savings</a>
+            <a href="/10000-usdc-yield/">$10k USDC Calculator</a>
+          </div>
+        </div>
+        <div class="nav-drop">
+          <button type="button" class="nav-drop-btn">Networks ▾</button>
+          <div class="nav-drop-panel">
+            <a href="/stablecoin-yield-ethereum/">Ethereum</a>
+            <a href="/stablecoin-yield-base/">Base</a>
+            <a href="/stablecoin-yield-arbitrum/">Arbitrum</a>
+            <a href="/stablecoin-yield-solana/">Solana</a>
+          </div>
+        </div>
+        <div class="nav-drop">
+          <button type="button" class="nav-drop-btn">Compare ▾</button>
+          <div class="nav-drop-panel">
+            <a href="/aave-vs-compound/">Aave vs Compound</a>
+            <a href="/aave-vs-morpho/">Aave vs Morpho</a>
+            <a href="/sky-vs-aave/">Sky Savings vs Aave</a>
+          </div>
+        </div>
+        <a href="/methodology/">Methodology</a>
+      </nav>
       <div class="nav-meta">
         <span id="updatedBadge">Loading snapshot…</span>
-        <span class="pill-safe">Read-only · No wallet required</span>
-        <a class="nav-cta" href="#alerts">Get Risk Alerts</a>
+        <span class="pill-safe">Read-only</span>
+        <a class="nav-cta" href="#alerts">Get Alerts</a>
       </div>
     </div>
   </header>
