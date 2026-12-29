@@ -1,5 +1,5 @@
 window.YIELD_DATA = {
-  "updatedAt": "2026-12-29T11:34:31Z",
+  "updatedAt": "2026-12-29T11:53:12Z",
   "source": "DefiLlama Yields API (public snapshot)",
   "poolCount": 47,
   "pools": [
