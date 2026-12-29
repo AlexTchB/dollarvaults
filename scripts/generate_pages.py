@@ -297,17 +297,17 @@ def render_shell(slug: str, title: str, description: str, h1: str, lead: str, bo
     </div>
   </footer>
   <script>
-    (function () {
+    (function () {{
       var btn = document.getElementById('mobileMenuBtn');
       var drawer = document.getElementById('mobileDrawer');
-      if (btn && drawer) {
-        btn.addEventListener('click', function () {
+      if (btn && drawer) {{
+        btn.addEventListener('click', function () {{
           var open = drawer.classList.toggle('open');
           btn.setAttribute('aria-expanded', open ? 'true' : 'false');
           btn.textContent = open ? '✕' : '☰';
-        });
-      }
-    })();
+        }});
+      }}
+    }})();
   </script>
 </body>
 </html>
