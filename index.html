@@ -186,6 +186,70 @@
       height: 8px;
     }
 
+    .mobile-menu-btn {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 18px;
+      line-height: 1;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px 18px;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-group {
+      margin-bottom: 12px;
+    }
+
+    .mobile-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .mobile-group-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-soft);
+      margin-bottom: 6px;
+    }
+
+    .mobile-group a {
+      display: inline-block;
+      margin: 0 6px 6px 0;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--surface-subtle);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .mobile-group a:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    #updatedBadge {
+      white-space: nowrap;
+    }
+
     .pill-safe {
       background: var(--accent-soft);
       color: var(--accent);
@@ -763,7 +827,8 @@
       .hero-grid, .picks-grid, .method-grid, .waitlist { grid-template-columns: 1fr; }
       .controls { grid-template-columns: 1fr 1fr; }
       .detail-grid { grid-template-columns: 1fr; }
-      .pill-safe, .nav-menu { display: none; }
+      .pill-safe, .nav-menu, #updatedBadge { display: none; }
+      .mobile-menu-btn { display: inline-flex; }
     }
 
     @media (max-width: 560px) {
@@ -813,6 +878,30 @@
         <span id="updatedBadge">Loading snapshot…</span>
         <span class="pill-safe">Read-only</span>
         <a class="nav-cta" href="#alerts">Get Alerts</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-group">
+        <div class="mobile-group-title">Assets</div>
+        <a href="/usdc-yield/">USDC Yield</a>
+        <a href="/usdt-yield/">USDT Yield</a>
+        <a href="/usds-yield/">USDS &amp; sUSDS</a>
+        <a href="/10000-usdc-yield/">$10k USDC</a>
+      </div>
+      <div class="mobile-group">
+        <div class="mobile-group-title">Networks</div>
+        <a href="/stablecoin-yield-ethereum/">Ethereum</a>
+        <a href="/stablecoin-yield-base/">Base</a>
+        <a href="/stablecoin-yield-arbitrum/">Arbitrum</a>
+        <a href="/stablecoin-yield-solana/">Solana</a>
+      </div>
+      <div class="mobile-group">
+        <div class="mobile-group-title">Compare &amp; Info</div>
+        <a href="/aave-vs-compound/">Aave vs Compound</a>
+        <a href="/aave-vs-morpho/">Aave vs Morpho</a>
+        <a href="/sky-vs-aave/">Sky vs Aave</a>
+        <a href="/methodology/">Methodology</a>
       </div>
     </div>
   </header>
@@ -1312,6 +1401,16 @@
     }
 
     init();
+
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    if (mobileMenuBtn && mobileDrawer) {
+      mobileMenuBtn.addEventListener('click', () => {
+        const open = mobileDrawer.classList.toggle('open');
+        mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        mobileMenuBtn.textContent = open ? '✕' : '☰';
+      });
+    }
   </script>
 </body>
 </html>
