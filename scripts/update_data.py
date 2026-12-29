@@ -179,6 +179,12 @@ def main() -> None:
 
     print(f"Saved {len(curated)} curated pools (A: {len(top_a)}, B: {len(top_b)}, C: {len(top_c)}).")
 
+    try:
+        import generate_pages
+        generate_pages.main()
+    except Exception as exc:
+        print(f"Warning: failed to generate SEO pages: {exc}")
+
 
 if __name__ == "__main__":
     main()
