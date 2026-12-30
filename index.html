@@ -875,7 +875,7 @@
       <div class="nav-meta">
         <span id="updatedBadge">Loading snapshot…</span>
         <span class="pill-safe">Read-only</span>
-        <a class="nav-cta" href="#alerts">Get Alerts</a>
+        <a class="nav-cta" href="https://t.me/dollarvaults" target="_blank" rel="noopener">Get Alerts</a>
         <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
       </div>
     </div>
@@ -1033,6 +1033,36 @@
 
     <section>
       <div class="section-head">
+        <h2>DeFi vs Exchange Earn &amp; Cold Storage</h2>
+        <span>Compare beyond DeFi · Partner links clearly disclosed</span>
+      </div>
+      <div class="method-grid" id="partnerGrid">
+        <div class="method-card">
+          <span class="chip">CEX Comparison</span>
+          <h3 style="margin:10px 0 4px;font-size:17px;">Bybit Earn (USDT / USDC)</h3>
+          <p style="margin:0 0 12px;">Prefer zero gas fees and instant PIX/fiat off-ramps? Compare flexible exchange savings against Grade A DeFi rates above.</p>
+          <a class="link-btn" id="linkBybit" href="https://partner.bybit.com/b/DOLLARVAULTS" target="_blank" rel="noopener sponsored">Check live Bybit rates ↗</a>
+        </div>
+        <div class="method-card">
+          <span class="chip">CEX Comparison</span>
+          <h3 style="margin:10px 0 4px;font-size:17px;">Binance Simple Earn</h3>
+          <p style="margin:0 0 12px;">Deepest global liquidity for stablecoins. Useful benchmark before locking funds on-chain (always verify tier caps).</p>
+          <a class="link-btn" id="linkBinance" href="https://www.binance.com/" target="_blank" rel="noopener sponsored">Check live Binance rates ↗</a>
+        </div>
+        <div class="method-card">
+          <span class="chip">Security</span>
+          <h3 style="margin:10px 0 4px;font-size:17px;">Protect Larger Balances</h3>
+          <p style="margin:0 0 12px;">Holding $5k+ in stablecoins? Keep long-term reserves on a hardware wallet before interacting with any lending protocol.</p>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;">
+            <a class="link-btn" id="linkLedger" href="https://www.ledger.com/" target="_blank" rel="noopener sponsored">Ledger ↗</a>
+            <a class="link-btn" id="linkTangem" href="https://tangem.com/" target="_blank" rel="noopener sponsored">Tangem ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
         <h2>Explore by Asset, Network &amp; Comparison</h2>
         <span>Auto-updated live pages</span>
       </div>
@@ -1047,6 +1077,9 @@
         <a class="preset-btn" style="text-decoration:none;font-size:13px;padding:7px 12px;" href="/aave-vs-compound/">Aave vs Compound</a>
         <a class="preset-btn" style="text-decoration:none;font-size:13px;padding:7px 12px;" href="/aave-vs-morpho/">Aave vs Morpho</a>
         <a class="preset-btn" style="text-decoration:none;font-size:13px;padding:7px 12px;" href="/sky-vs-aave/">Sky vs Aave</a>
+        <a class="preset-btn" style="text-decoration:none;font-size:13px;padding:7px 12px;" href="/bybit-earn-vs-aave/">Bybit Earn vs Aave</a>
+        <a class="preset-btn" style="text-decoration:none;font-size:13px;padding:7px 12px;" href="/binance-earn-vs-aave/">Binance Earn vs Aave</a>
+        <a class="preset-btn" style="text-decoration:none;font-size:13px;padding:7px 12px;" href="/best-stablecoin-yield-2026/">Best Rates 2026</a>
         <a class="preset-btn" style="text-decoration:none;font-size:13px;padding:7px 12px;" href="/10000-usdc-yield/">$10k USDC Calculator</a>
         <a class="preset-btn" style="text-decoration:none;font-size:13px;padding:7px 12px;" href="/methodology/">Risk Methodology</a>
       </div>
@@ -1055,23 +1088,29 @@
     <section class="waitlist" id="alerts">
       <div>
         <h3>Sleep better with calm risk alerts</h3>
-        <p>Join early access for Telegram & email alerts: get pinged once a week with top Grade A rates, or immediately if a pool loses &gt;20% TVL or drops below your target APY.</p>
+        <p>Join our Telegram channel for weekly Grade A stablecoin snapshots, major rate shifts, and risk updates — completely free and spam-free.</p>
       </div>
-      <div>
-        <form class="waitlist-form" id="waitlistForm">
-          <input type="text" id="waitlistInput" placeholder="Email or @telegram" required />
-          <button type="submit">Join Early Access</button>
-        </form>
-        <div class="waitlist-msg" id="waitlistMsg"></div>
+      <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start;">
+        <a href="https://t.me/dollarvaults" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 22px;border-radius:10px;background:#14b8a6;color:#062b27;font-weight:800;font-size:15px;text-decoration:none;">
+          Join @dollarvaults on Telegram ↗
+        </a>
+        <span style="font-size:12.5px;color:#94a3b8;">Direct updates · No wallet connection · Read-only</span>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="container">
-      <div><strong>DollarVaults</strong> · dollarvaults.com · Built for calm, transparent stablecoin research.</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div><strong>DollarVaults</strong> · dollarvaults.com · Built for calm, transparent stablecoin research.</div>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;">
+          <a class="link-btn" href="/methodology/">Methodology</a>
+          <a class="link-btn" id="footerTelegram" href="#alerts">Telegram Alerts</a>
+          <a class="link-btn" id="footerSponsor" href="#alerts">Sponsor a Slot (USDC/USDT)</a>
+        </div>
+      </div>
       <p class="disclaimer">
-        Disclaimer: All data is provided for informational purposes only and is not financial, investment, or tax advice. DeFi protocols carry smart-contract, depeg, liquidity, and regulatory risks. Rates fluctuate continuously and exclude network gas fees. Always verify terms directly on the official protocol before depositing.
+        Disclaimer: All data is provided for informational purposes only and is not financial, investment, or tax advice. DeFi protocols carry smart-contract, depeg, liquidity, and regulatory risks. Rates fluctuate continuously and exclude network gas fees. Always verify terms directly on the official protocol before depositing. Some outbound comparison links may be partner/affiliate links; Risk Grades (A/B/C) are never for sale.
       </p>
     </div>
   </footer>
@@ -1079,6 +1118,28 @@
   <!-- Load data/yields.js so the page works even when opened directly via file:// -->
   <script src="./data/yields.js"></script>
   <script>
+    // === MONETIZATION & ALERTS CONFIG (edit links here once ready) ===
+    const DV_CONFIG = {
+      bybitUrl: 'https://partner.bybit.com/b/DOLLARVAULTS',
+      binanceUrl: 'https://www.binance.com/',   // Replace with your Binance referral link
+      ledgerUrl: 'https://www.ledger.com/',     // Replace with your Ledger referral link
+      tangemUrl: 'https://tangem.com/',         // Replace with your Tangem referral link
+      telegramUrl: 'https://t.me/dollarvaults',
+      sponsorContact: 'https://t.me/dollarvaults',
+      formEndpoint: '',
+    };
+
+    const applyConfig = () => {
+      const setHref = (id, url) => { const el = document.getElementById(id); if (el && url) el.href = url; };
+      setHref('linkBybit', DV_CONFIG.bybitUrl);
+      setHref('linkBinance', DV_CONFIG.binanceUrl);
+      setHref('linkLedger', DV_CONFIG.ledgerUrl);
+      setHref('linkTangem', DV_CONFIG.tangemUrl);
+      if (DV_CONFIG.telegramUrl) setHref('footerTelegram', DV_CONFIG.telegramUrl);
+      if (DV_CONFIG.sponsorContact) setHref('footerSponsor', DV_CONFIG.sponsorContact);
+    };
+    applyConfig();
+
     const fmtUsd = (n, decimals = 0) =>
       new Intl.NumberFormat('en-US', {
         style: 'currency',
@@ -1367,16 +1428,32 @@
         });
       });
 
-      document.getElementById('waitlistForm').addEventListener('submit', (e) => {
+      const wf = document.getElementById('waitlistForm');
+      if (wf) wf.addEventListener('submit', async (e) => {
         e.preventDefault();
         const input = document.getElementById('waitlistInput');
+        const msg = document.getElementById('waitlistMsg');
         const val = input.value.trim();
         if (!val) return;
+        if (DV_CONFIG.formEndpoint) {
+          try {
+            await fetch(DV_CONFIG.formEndpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify({ contact: val, source: 'dollarvaults.com' }),
+            });
+            input.value = '';
+            msg.textContent = 'Subscribed! You will receive calm weekly stablecoin alerts.';
+            return;
+          } catch (_) {}
+        }
         const saved = JSON.parse(localStorage.getItem('dollarvaults_waitlist') || '[]');
         saved.push({ contact: val, ts: new Date().toISOString() });
         localStorage.setItem('dollarvaults_waitlist', JSON.stringify(saved));
         input.value = '';
-        document.getElementById('waitlistMsg').textContent = 'You are on the early-access list (demo local save — connect Formspree/Tally when live).';
+        msg.textContent = DV_CONFIG.telegramUrl
+          ? 'Saved! Also join our Telegram channel for live updates.'
+          : 'You are on the early-access list (connect Formspree or Telegram URL in DV_CONFIG to receive submissions).';
       });
     }
 
