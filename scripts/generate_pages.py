@@ -289,7 +289,7 @@ def render_shell(slug: str, title: str, description: str, h1: str, lead: str, bo
 
   <footer>
     <div class="container">
-      <strong>DollarVaults</strong> · dollarvaults.com · <a href="https://t.me/dollarvaults" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;text-decoration:none;">Telegram Alerts ↗</a> · Read-only stablecoin yield &amp; risk analytics. No wallet connection required.
+      <strong>DollarVaults</strong> · dollarvaults.com · <a href="https://t.me/dollarvaults" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;text-decoration:none;">Telegram Alerts ↗</a> · <a href="mailto:contact@dollarvaults.com" style="color:var(--accent);font-weight:600;text-decoration:none;">Sponsor (USDC/USDT)</a> · Read-only stablecoin yield &amp; risk analytics. No wallet connection required.
       <div style="margin-top:6px;">
         Disclaimer: Informational only — not financial or tax advice. DeFi carries smart-contract, depeg, and liquidity risks. Always verify rates directly on the official protocol before depositing.
       </div>
