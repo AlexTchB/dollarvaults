@@ -400,10 +400,21 @@ def build_pool_page(slug: str, title: str, description: str, h1: str, lead: str,
       <div class="stat"><small>Tracked TVL</small><b>{fmt_tvl(total_tvl)}</b></div>
     </div>"""
 
+    bybit_card = (
+        '<div class="card" style="border-left:4px solid var(--accent);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">'
+        '<div>'
+        '<h2 style="margin:0 0 4px;">Prefer zero gas fees? Compare Bybit Earn</h2>'
+        '<p style="margin:0;">Check live flexible USDT &amp; USDC savings rates on Bybit as a CEX benchmark (partner link).</p>'
+        '</div>'
+        '<a class="cta" style="margin-top:0;white-space:nowrap;" href="https://partner.bybit.com/b/DOLLARVAULTS" target="_blank" rel="noopener sponsored">Check Bybit Earn ↗</a>'
+        '</div>'
+    )
+
     body = (
         f'<div class="answer-box">{answer}</div>'
         f"{stats}"
         f"{render_table(pools_sorted, amount=amount)}"
+        f"{bybit_card}"
         f'<div class="card"><h2>Want to test a custom deposit amount?</h2>'
         f'<p>Use our interactive calculator to filter by risk grade, asset, and network with instant monthly/yearly USD projections.</p>'
         f'<a class="cta" href="/">Open Full Calculator →</a></div>'
@@ -674,19 +685,6 @@ def main() -> None:
             ("Do Aave rates fluctuate?", "Yes. Aave lending rates move dynamically with real-time borrowing utilization, while promotional CEX Earn tiers often have deposit caps."),
         ],
     )
-    # Append Bybit partner comparison box onto /bybit-earn-vs-aave/
-    bybit_file = ROOT_DIR / "bybit-earn-vs-aave" / "index.html"
-    if bybit_file.exists():
-        b_html = bybit_file.read_text(encoding="utf-8")
-        b_box = (
-            '<div class="card" style="border-left:4px solid var(--accent);">'
-            '<h2>Compare Live Bybit Earn Rates</h2>'
-            '<p>Want zero gas fees and fast fiat off-ramps? Check current USDT &amp; USDC Earn rates directly on Bybit (partner link).</p>'
-            '<a class="cta" href="https://partner.bybit.com/b/DOLLARVAULTS" target="_blank" rel="noopener sponsored">Check Bybit Earn ↗</a>'
-            '</div>'
-        )
-        b_html = b_html.replace('<div class="card"><h2>Frequently Asked Questions</h2>', b_box + '<div class="card"><h2>Frequently Asked Questions</h2>')
-        bybit_file.write_text(b_html, encoding="utf-8")
     build_pool_page(
         "/binance-earn-vs-aave/",
         "Binance Earn vs Aave v3: Stablecoin Yields Compared | DollarVaults",
