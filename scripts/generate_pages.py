@@ -132,6 +132,9 @@ NAV_LINKS = [
     ("/aave-vs-compound/", "Aave vs Compound"),
     ("/aave-vs-morpho/", "Aave vs Morpho"),
     ("/sky-vs-aave/", "Sky vs Aave"),
+    ("/bybit-earn-vs-aave/", "Bybit Earn vs Aave"),
+    ("/binance-earn-vs-aave/", "Binance Earn vs Aave"),
+    ("/best-stablecoin-yield-2026/", "Best Rates 2026"),
     ("/10000-usdc-yield/", "$10k USDC Calculator"),
     ("/methodology/", "Methodology"),
 ]
@@ -239,7 +242,7 @@ def render_shell(slug: str, title: str, description: str, h1: str, lead: str, bo
       </nav>
       <div class="nav-links">
         <span class="pill-safe">Updated {esc(updated_label)}</span>
-        <a class="nav-cta" href="/">Calculator</a>
+        <a class="nav-cta" href="https://t.me/dollarvaults" target="_blank" rel="noopener">Get Alerts</a>
         <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
       </div>
     </div>
@@ -286,7 +289,7 @@ def render_shell(slug: str, title: str, description: str, h1: str, lead: str, bo
 
   <footer>
     <div class="container">
-      <strong>DollarVaults</strong> · dollarvaults.com · Read-only stablecoin yield &amp; risk analytics. No wallet connection required.
+      <strong>DollarVaults</strong> · dollarvaults.com · <a href="https://t.me/dollarvaults" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;text-decoration:none;">Telegram Alerts ↗</a> · Read-only stablecoin yield &amp; risk analytics. No wallet connection required.
       <div style="margin-top:6px;">
         Disclaimer: Informational only — not financial or tax advice. DeFi carries smart-contract, depeg, and liquidity risks. Always verify rates directly on the official protocol before depositing.
       </div>
@@ -456,31 +459,63 @@ def build_weekly_post(pools: list[dict], updated_label: str) -> None:
     grade_a = sorted([p for p in pools if p["riskGrade"] == "A"], key=lambda x: -x["apy"])[:3]
     top_all = sorted(pools, key=lambda x: -x["apy"])[:3]
 
-    lines = [
-        f"# Weekly Calm Stablecoin Yield Snapshot ({updated_label})",
+    a_lines = [
+        f"- {p['protocol']} ({p['rawSymbol']}, {p['chain']}): {p['apy']:.2f}% APY ({p['apyBase']:.2f}% organic) | TVL {fmt_tvl(p['tvlUsd'])}"
+        for p in grade_a
+    ]
+    top_lines = [
+        f"- {p['protocol']} ({p['rawSymbol']}, {p['chain']}, Grade {p['riskGrade']}): {p['apy']:.2f}% APY"
+        for p in top_all
+    ]
+
+    content = "\n".join([
+        f"# DollarVaults Weekly Distribution Drafts ({updated_label})",
         "",
-        "Ready to copy-paste to X, Reddit, or Telegram (takes 2 minutes):",
-        "",
-        "---",
-        "Where are the calmest stablecoin yields right now? (Updated snapshot)",
+        "## 1) X (Twitter) Post — copy & paste",
+        "```text",
+        f"Where are the calmest stablecoin yields right now? ({updated_label})",
         "",
         "Top Grade A (blue-chip, low risk):",
-    ]
-    for p in grade_a:
-        lines.append(f"- {p['protocol']} ({p['rawSymbol']}, {p['chain']}): {p['apy']:.2f}% APY ({p['apyBase']:.2f}% organic) | TVL {fmt_tvl(p['tvlUsd'])}")
-    lines += [
+        *a_lines,
         "",
-        "Highest tracked overall (includes Grade B/C):",
-    ]
-    for p in top_all:
-        lines.append(f"- {p['protocol']} ({p['rawSymbol']}, {p['chain']}, Grade {p['riskGrade']}): {p['apy']:.2f}% APY")
-    lines += [
+        "Highest tracked overall (incl. Grade B/C):",
+        *top_lines,
         "",
-        "Full breakdown (organic vs bonus rewards + risk grades, no wallet needed):",
+        "Compare organic vs bonus APY + risk scores (no wallet needed):",
         "https://dollarvaults.com/",
-        "---",
-    ]
-    (DATA_DIR / "weekly_post.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        "Telegram alerts: https://t.me/dollarvaults",
+        "```",
+        "",
+        "## 2) Reddit Post (r/defi or r/cryptocurrency — helpful data angle)",
+        "**Title:** `Live snapshot: where are the most organic stablecoin yields (USDC/USDT/USDS) right now?`",
+        "```text",
+        f"I track single-asset stablecoin markets ($5M+ TVL) every 4 hours and separate organic borrowing yield from temporary token rewards.",
+        "",
+        f"Snapshot for {updated_label}:",
+        *a_lines,
+        "",
+        "Higher APYs exist in Grade B/C pools:",
+        *top_lines,
+        "",
+        "Full sortable table + $10k calculator (read-only, no wallet connect):",
+        "https://dollarvaults.com/",
+        "```",
+        "",
+        "## 3) Telegram Post",
+        "```text",
+        f"DollarVaults Weekly Snapshot — {updated_label}",
+        "",
+        "Grade A (Low Risk):",
+        *a_lines,
+        "",
+        "Higher Yield (Grade B/C):",
+        *top_lines,
+        "",
+        "Full calculator: https://dollarvaults.com/",
+        "```",
+        "",
+    ])
+    (DATA_DIR / "weekly_post.md").write_text(content, encoding="utf-8")
 
 
 def write_sitemap(slugs: list[str], today: str) -> None:
@@ -622,6 +657,58 @@ def main() -> None:
         updated_label,
         [
             ("Is Sky Savings more stable than Aave lending?", "Sky Savings rates are set via governance and tend to move more gradually, while Aave lending rates fluctuate with real-time borrowing utilization."),
+        ],
+    )
+
+    # High-intent exchange vs DeFi comparison & roundup pages
+    build_pool_page(
+        "/bybit-earn-vs-aave/",
+        "Bybit Earn vs Aave v3: Live Stablecoin Rates Compared | DollarVaults",
+        "Compare centralized exchange savings (Bybit Earn) against live on-chain Aave v3 USDC and USDT yields with transparent risk grades.",
+        "Bybit Earn vs Aave v3: Stablecoin Yields",
+        "Deciding between keeping stablecoins on Bybit Earn (custodial, zero gas) vs lending on Aave v3 (self-custody, transparent on-chain liquidity)? Compare live Grade A rates below.",
+        by_proto("aave-v3", "aave-v4"),
+        updated_label,
+        [
+            ("Bybit Earn vs Aave v3: what is the main tradeoff?", "Bybit Earn offers convenience, zero gas fees, and easy fiat/PIX off-ramps, but carries exchange custody risk. Aave v3 lets you keep self-custody on-chain, with smart-contract risk and network gas fees."),
+            ("Do Aave rates fluctuate?", "Yes. Aave lending rates move dynamically with real-time borrowing utilization, while promotional CEX Earn tiers often have deposit caps."),
+        ],
+    )
+    # Append Bybit partner comparison box onto /bybit-earn-vs-aave/
+    bybit_file = ROOT_DIR / "bybit-earn-vs-aave" / "index.html"
+    if bybit_file.exists():
+        b_html = bybit_file.read_text(encoding="utf-8")
+        b_box = (
+            '<div class="card" style="border-left:4px solid var(--accent);">'
+            '<h2>Compare Live Bybit Earn Rates</h2>'
+            '<p>Want zero gas fees and fast fiat off-ramps? Check current USDT &amp; USDC Earn rates directly on Bybit (partner link).</p>'
+            '<a class="cta" href="https://partner.bybit.com/b/DOLLARVAULTS" target="_blank" rel="noopener sponsored">Check Bybit Earn ↗</a>'
+            '</div>'
+        )
+        b_html = b_html.replace('<div class="card"><h2>Frequently Asked Questions</h2>', b_box + '<div class="card"><h2>Frequently Asked Questions</h2>')
+        bybit_file.write_text(b_html, encoding="utf-8")
+    build_pool_page(
+        "/binance-earn-vs-aave/",
+        "Binance Earn vs Aave v3: Stablecoin Yields Compared | DollarVaults",
+        "Compare Binance Simple Earn against live Aave v3 USDC and USDT yields, liquidity depth, and organic APY breakdown.",
+        "Binance Earn vs Aave v3: Stablecoin Yields",
+        "Compare self-custodial Aave v3 stablecoin lending rates directly against centralized exchange savings benchmarks.",
+        by_proto("aave-v3", "aave-v4"),
+        updated_label,
+        [
+            ("Which is safer: Binance Earn or Aave v3?", "They carry different risks. Binance involves custodial/counterparty risk, while Aave involves smart-contract and oracle risk. Many holders diversify across both."),
+        ],
+    )
+    build_pool_page(
+        "/best-stablecoin-yield-2026/",
+        "Best Stablecoin Yield Rates in 2026 (Ranked by Risk) | DollarVaults",
+        "Live 2026 ranking of the best USDC, USDT, USDS, and DAI yields across Aave, Kamino, Fluid, Sky, and Compound with A/B/C risk scoring.",
+        "Best Stablecoin Yield Rates in 2026",
+        "Every single-asset stablecoin pool we track ($5M+ TVL), ranked with transparent A/B/C risk grades and organic base APY separation.",
+        pools,
+        updated_label,
+        [
+            ("What is a realistic safe stablecoin yield in 2026?", "Grade A blue-chip pools typically yield between 3% and 6% APY organically from real borrowing/savings demand, while higher rates usually involve bonus token rewards or Grade B/C risk."),
         ],
     )
 
