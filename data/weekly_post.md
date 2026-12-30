@@ -5,12 +5,12 @@
 Where are the calmest stablecoin yields right now? (Dec 30, 2026)
 
 Top Grade A (blue-chip, low risk):
-- Aave v3 (USDC, Ethereum): 5.92% APY (3.46% organic) | TVL $46.2M
-- Aave v3 (USDT, Ethereum): 5.68% APY (3.13% organic) | TVL $44.1M
-- Fluid (USDC, Ethereum): 4.63% APY (4.63% organic) | TVL $136.6M
+- Aave v3 (USDC, Ethereum): 5.91% APY (3.45% organic) | TVL $46.2M
+- Aave v3 (USDT, Ethereum): 5.67% APY (3.12% organic) | TVL $44.1M
+- Fluid (USDC, Ethereum): 5.42% APY (5.42% organic) | TVL $131.7M
 
 Highest tracked overall (incl. Grade B/C):
-- Kamino (USDC, Solana, Grade C): 8.10% APY
+- Kamino (USDC, Solana, Grade C): 8.09% APY
 - Kamino (USDC, Solana, Grade B): 8.00% APY
 - Yearn (USDC, Ethereum, Grade B): 6.55% APY
 
@@ -25,12 +25,12 @@ Telegram alerts: https://t.me/dollarvaults
 I track single-asset stablecoin markets ($5M+ TVL) every 4 hours and separate organic borrowing yield from temporary token rewards.
 
 Snapshot for Dec 30, 2026:
-- Aave v3 (USDC, Ethereum): 5.92% APY (3.46% organic) | TVL $46.2M
-- Aave v3 (USDT, Ethereum): 5.68% APY (3.13% organic) | TVL $44.1M
-- Fluid (USDC, Ethereum): 4.63% APY (4.63% organic) | TVL $136.6M
+- Aave v3 (USDC, Ethereum): 5.91% APY (3.45% organic) | TVL $46.2M
+- Aave v3 (USDT, Ethereum): 5.67% APY (3.12% organic) | TVL $44.1M
+- Fluid (USDC, Ethereum): 5.42% APY (5.42% organic) | TVL $131.7M
 
 Higher APYs exist in Grade B/C pools:
-- Kamino (USDC, Solana, Grade C): 8.10% APY
+- Kamino (USDC, Solana, Grade C): 8.09% APY
 - Kamino (USDC, Solana, Grade B): 8.00% APY
 - Yearn (USDC, Ethereum, Grade B): 6.55% APY
 
@@ -43,12 +43,12 @@ https://dollarvaults.com/
 DollarVaults Weekly Snapshot — Dec 30, 2026
 
 Grade A (Low Risk):
-- Aave v3 (USDC, Ethereum): 5.92% APY (3.46% organic) | TVL $46.2M
-- Aave v3 (USDT, Ethereum): 5.68% APY (3.13% organic) | TVL $44.1M
-- Fluid (USDC, Ethereum): 4.63% APY (4.63% organic) | TVL $136.6M
+- Aave v3 (USDC, Ethereum): 5.91% APY (3.45% organic) | TVL $46.2M
+- Aave v3 (USDT, Ethereum): 5.67% APY (3.12% organic) | TVL $44.1M
+- Fluid (USDC, Ethereum): 5.42% APY (5.42% organic) | TVL $131.7M
 
 Higher Yield (Grade B/C):
-- Kamino (USDC, Solana, Grade C): 8.10% APY
+- Kamino (USDC, Solana, Grade C): 8.09% APY
 - Kamino (USDC, Solana, Grade B): 8.00% APY
 - Yearn (USDC, Ethereum, Grade B): 6.55% APY
 
