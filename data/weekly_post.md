@@ -5,14 +5,14 @@
 Where are the calmest stablecoin yields right now? (Jan 01, 2027)
 
 Top Grade A (blue-chip, low risk):
-- Fluid (USDC, Ethereum): 6.36% APY (6.36% organic) | TVL $128.0M
+- Fluid (USDC, Ethereum): 6.36% APY (6.36% organic) | TVL $127.5M
 - Aave v3 (USDC, Ethereum): 6.02% APY (3.56% organic) | TVL $46.2M
 - Aave v3 (USDT, Ethereum): 5.75% APY (3.21% organic) | TVL $44.3M
 
 Highest tracked overall (incl. Grade B/C):
-- Kamino (USDC, Solana, Grade C): 8.25% APY
+- Kamino (USDC, Solana, Grade C): 8.27% APY
 - Kamino (USDC, Solana, Grade B): 8.00% APY
-- Yearn (USDC, Ethereum, Grade B): 6.49% APY
+- Yearn (USDC, Ethereum, Grade B): 6.48% APY
 
 Compare organic vs bonus APY + risk scores (no wallet needed):
 https://dollarvaults.com/
@@ -25,14 +25,14 @@ Telegram alerts: https://t.me/dollarvaults
 I track single-asset stablecoin markets ($5M+ TVL) every 4 hours and separate organic borrowing yield from temporary token rewards.
 
 Snapshot for Jan 01, 2027:
-- Fluid (USDC, Ethereum): 6.36% APY (6.36% organic) | TVL $128.0M
+- Fluid (USDC, Ethereum): 6.36% APY (6.36% organic) | TVL $127.5M
 - Aave v3 (USDC, Ethereum): 6.02% APY (3.56% organic) | TVL $46.2M
 - Aave v3 (USDT, Ethereum): 5.75% APY (3.21% organic) | TVL $44.3M
 
 Higher APYs exist in Grade B/C pools:
-- Kamino (USDC, Solana, Grade C): 8.25% APY
+- Kamino (USDC, Solana, Grade C): 8.27% APY
 - Kamino (USDC, Solana, Grade B): 8.00% APY
-- Yearn (USDC, Ethereum, Grade B): 6.49% APY
+- Yearn (USDC, Ethereum, Grade B): 6.48% APY
 
 Full sortable table + $10k calculator (read-only, no wallet connect):
 https://dollarvaults.com/
@@ -43,14 +43,14 @@ https://dollarvaults.com/
 DollarVaults Weekly Snapshot — Jan 01, 2027
 
 Grade A (Low Risk):
-- Fluid (USDC, Ethereum): 6.36% APY (6.36% organic) | TVL $128.0M
+- Fluid (USDC, Ethereum): 6.36% APY (6.36% organic) | TVL $127.5M
 - Aave v3 (USDC, Ethereum): 6.02% APY (3.56% organic) | TVL $46.2M
 - Aave v3 (USDT, Ethereum): 5.75% APY (3.21% organic) | TVL $44.3M
 
 Higher Yield (Grade B/C):
-- Kamino (USDC, Solana, Grade C): 8.25% APY
+- Kamino (USDC, Solana, Grade C): 8.27% APY
 - Kamino (USDC, Solana, Grade B): 8.00% APY
-- Yearn (USDC, Ethereum, Grade B): 6.49% APY
+- Yearn (USDC, Ethereum, Grade B): 6.48% APY
 
 Full calculator: https://dollarvaults.com/
 ```
